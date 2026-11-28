@@ -1,6 +1,6 @@
 const config = {
   statusUrl: 'https://server.marceaub.lat/status',
-  grafanaUrl: 'https://server.marceaub.lat:3000/api/health',
+  grafanaUrl: 'https://grafana.marceaub.lat/api/health',
   refreshMs: 15000,
   galleryItems: [
     {
