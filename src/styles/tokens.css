@@ -1,0 +1,40 @@
+:root {
+  --paper: #e9ebe6;
+  --paper-raised: #f3f4f0;
+  --ink: #101619;
+  --steel: #5b666b;
+  --steel-light: #8fa0a6;
+  --rule: #c7cdc7;
+  --rule-strong: #a9b2ac;
+  --cobalt: #2447d8;
+  --cobalt-dark: #1a35a8;
+  --mint: #17a67b;
+  --signal: #ff5c35;
+  --alert-on-ink: #ff7a88;
+  --status-secondary: #c8d1d2;
+  --status-detail: #d4dcdd;
+
+  --font-sans: 'Archivo Variable', 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Chivo Mono Variable', 'Chivo Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-2xs: 0.7rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-md: 0.95rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.15rem;
+  --text-2xl: clamp(1.75rem, 4vw, 2.25rem);
+  --text-display: clamp(2.5rem, 6vw, 4.25rem);
+
+  --shell: 1180px;
+  --gutter: 20px;
+  --header-h: 64px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+  }
+}

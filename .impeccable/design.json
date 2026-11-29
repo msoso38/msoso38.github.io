@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T10:52:20.187245+00:00",
+  "title": "Design System: Marceau B Home Server",
+  "extensions": {
+    "colorMeta": {
+      "concrete": {
+        "role": "neutral",
+        "displayName": "Concrete",
+        "canonical": "#e9ebe6",
+        "tonalRamp": [
+          "#272a22",
+          "#464c3d",
+          "#666e58",
+          "#859074",
+          "#a3ab96",
+          "#c1c6b8",
+          "#dfe2da",
+          "#f3f4f1"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Paper Raised",
+        "canonical": "#f3f4f0",
+        "tonalRamp": [
+          "#292c20",
+          "#4a4f3a",
+          "#6b7354",
+          "#8c956f",
+          "#a8af92",
+          "#c4c9b5",
+          "#e0e3d9",
+          "#f3f4f0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#101619",
+        "tonalRamp": [
+          "#1e292f",
+          "#364a54",
+          "#4e6b79",
+          "#678b9d",
+          "#8ca8b5",
+          "#b1c4cd",
+          "#d7e0e5",
+          "#eff3f5"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#5b666b",
+        "tonalRamp": [
+          "#232729",
+          "#3f474a",
+          "#5b666b",
+          "#78868c",
+          "#99a4a8",
+          "#bac1c4",
+          "#dbdfe1",
+          "#f1f3f3"
+        ]
+      },
+      "steel-light": {
+        "role": "neutral",
+        "displayName": "Steel Light",
+        "canonical": "#8fa0a6",
+        "tonalRamp": [
+          "#22282b",
+          "#3d494d",
+          "#58696f",
+          "#748990",
+          "#96a6ab",
+          "#b8c3c7",
+          "#dae0e2",
+          "#f1f3f4"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c7cdc7",
+        "tonalRamp": [
+          "#242824",
+          "#414941",
+          "#5e695e",
+          "#7b897b",
+          "#9ba69b",
+          "#bcc3bc",
+          "#dce0dc",
+          "#f2f3f2"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "#a9b2ac",
+        "tonalRamp": [
+          "#242826",
+          "#414944",
+          "#5e6962",
+          "#7b8980",
+          "#9ba69f",
+          "#bcc3be",
+          "#dce0dd",
+          "#f2f3f2"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt Action",
+        "canonical": "#2447d8",
+        "tonalRamp": [
+          "#0b1642",
+          "#142776",
+          "#1c38aa",
+          "#294cdb",
+          "#5d77e4",
+          "#92a3ed",
+          "#c6cff6",
+          "#e9edfb"
+        ]
+      },
+      "cobalt-dark": {
+        "role": "primary",
+        "displayName": "Cobalt Deep",
+        "canonical": "#1a35a8",
+        "tonalRamp": [
+          "#0a1542",
+          "#122677",
+          "#1b36ac",
+          "#2749de",
+          "#5c76e6",
+          "#91a2ee",
+          "#c6cff6",
+          "#e9ecfc"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Signal Mint",
+        "canonical": "#17a67b",
+        "tonalRamp": [
+          "#094332",
+          "#11795a",
+          "#18af81",
+          "#24e1a8",
+          "#59e8bd",
+          "#8fefd2",
+          "#c5f7e8",
+          "#e9fcf6"
+        ]
+      },
+      "signal": {
+        "role": "tertiary",
+        "displayName": "Signal Orange",
+        "canonical": "#ff5c35",
+        "tonalRamp": [
+          "#4b1002",
+          "#861d03",
+          "#c22905",
+          "#f9390b",
+          "#fa6a47",
+          "#fc9a83",
+          "#fdcbbe",
+          "#feebe6"
+        ]
+      },
+      "alert-on-ink": {
+        "role": "tertiary",
+        "displayName": "Alert On Ink",
+        "canonical": "#ff7a88",
+        "tonalRamp": [
+          "#4b020a",
+          "#860311",
+          "#c20519",
+          "#f90b24",
+          "#fa475a",
+          "#fc838f",
+          "#fdbec5",
+          "#fee6e9"
+        ]
+      },
+      "status-secondary": {
+        "role": "neutral",
+        "displayName": "Status Secondary",
+        "canonical": "#c8d1d2",
+        "tonalRamp": [
+          "#22292a",
+          "#3e4a4c",
+          "#5a6b6d",
+          "#768c8f",
+          "#97a8aa",
+          "#b9c4c6",
+          "#dbe1e1",
+          "#f1f3f4"
+        ]
+      },
+      "status-detail": {
+        "role": "neutral",
+        "displayName": "Status Detail",
+        "canonical": "#d4dcdd",
+        "tonalRamp": [
+          "#222a2b",
+          "#3d4b4d",
+          "#586c6f",
+          "#738d91",
+          "#96a9ac",
+          "#b8c5c7",
+          "#dae1e2",
+          "#f1f3f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hostname in the hero, two lines at the dot."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service and project names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, 44ch to 54ch measure."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Status meta, timestamps, response times, and state values."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Section descriptions and hero support."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary row text, status detail, and actions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Ports, endpoints, navigation, and footer metadata."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "board-in",
+        "value": "500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single load reveal for the status board, 10px rise. Disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "state-change",
+        "value": "200ms ease",
+        "purpose": "Color transition on state dots and state words when a check resolves. Disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "360px"
+      },
+      {
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      },
+      {
+        "name": "xl",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Refresh action on the ink status board. Concrete fill, cobalt on hover.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Refresh check</button>",
+      "css": ".ds-btn-primary {\n  display: inline-flex; align-items: center; justify-content: center;\n  min-height: 44px; padding: 0 15px;\n  border: 1px solid var(--paper, #e9ebe6); border-radius: 2px;\n  background: var(--paper, #e9ebe6); color: var(--ink, #101619);\n  font-family: 'Archivo', system-ui, sans-serif; font-size: .8rem; font-weight: 650;\n  cursor: pointer;\n  transition: background-color .15s ease, border-color .15s ease, color .15s ease;\n}\n.ds-btn-primary:hover { background: var(--cobalt, #2447d8); border-color: var(--cobalt, #2447d8); color: var(--paper, #e9ebe6); }\n.ds-btn-primary:focus-visible { outline: 2px solid var(--cobalt, #2447d8); outline-offset: 3px; }"
+    },
+    {
+      "name": "Row Action",
+      "kind": "button",
+      "refersTo": "row-action",
+      "description": "Open or copy action on a service or project row.",
+      "html": "<a class=\"ds-row-action\" href=\"#\">Open <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10\"/><path d=\"M9 2h5v5\"/><path d=\"M14 2 7.5 8.5\"/></svg></a>",
+      "css": ".ds-row-action {\n  display: inline-flex; align-items: center; justify-content: center; gap: 7px;\n  min-height: 44px; padding: 0 12px;\n  border: 1px solid var(--rule-strong, #a9b2ac); border-radius: 2px;\n  background: transparent; color: var(--ink, #101619);\n  font-family: 'Archivo', system-ui, sans-serif; font-size: .78rem; font-weight: 600;\n  text-decoration: none; cursor: pointer;\n  transition: background-color .15s ease, border-color .15s ease, color .15s ease;\n}\n.ds-row-action:hover { border-color: var(--cobalt, #2447d8); background: var(--paper-raised, #f3f4f0); color: var(--cobalt, #2447d8); }\n.ds-row-action:focus-visible { outline: 2px solid var(--cobalt, #2447d8); outline-offset: 3px; }\n.ds-row-action svg { width: 14px; height: 14px; }"
+    },
+    {
+      "name": "Status Board",
+      "kind": "custom",
+      "refersTo": "status-board",
+      "description": "The single ink field. Two live check cells with state dots, detail, meta, and a combined summary.",
+      "html": "<article class=\"ds-status-board\"><div class=\"ds-status-top\"><h2>Live checks</h2><time>10:49:57 UTC</time></div><div class=\"ds-status-grid\"><div class=\"ds-status-cell\"><div class=\"ds-status-head\"><span class=\"ds-dot\" data-state=\"online\"></span><span class=\"ds-label\">Host</span><strong class=\"ds-state\">Online</strong></div><p class=\"ds-detail\">server.marceaub.lat</p><p class=\"ds-meta\">42 ms</p></div><div class=\"ds-status-cell\"><div class=\"ds-status-head\"><span class=\"ds-dot\" data-state=\"online\"></span><span class=\"ds-label\">Grafana</span><strong class=\"ds-state\">Online</strong></div><p class=\"ds-detail\">Database ok, v11.</p><p class=\"ds-meta\">88 ms</p></div></div></article>",
+      "css": ".ds-status-board {\n  padding: 24px; border-radius: 2px;\n  background: var(--ink, #101619); color: var(--paper, #e9ebe6);\n  font-family: 'Archivo', system-ui, sans-serif;\n}\n.ds-status-top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid rgba(233,235,230,.16); }\n.ds-status-top h2 { margin: 0; font-size: .875rem; font-weight: 600; }\n.ds-status-top time { font-family: 'Chivo Mono', monospace; font-size: .68rem; color: #8fa0a6; }\n.ds-status-grid { display: grid; grid-template-columns: 1fr 1fr; }\n.ds-status-cell { padding: 18px 0; }\n.ds-status-cell + .ds-status-cell { border-left: 1px solid rgba(233,235,230,.16); padding-left: 18px; }\n.ds-status-cell:first-child { padding-right: 18px; }\n.ds-status-head { display: flex; align-items: center; gap: 8px; }\n.ds-dot { width: 8px; height: 8px; border-radius: 50%; background: #8fa0a6; }\n.ds-dot[data-state=\"online\"] { background: #17a67b; }\n.ds-label { font-family: 'Chivo Mono', monospace; font-size: .7rem; color: #8fa0a6; }\n.ds-state { margin-left: auto; font-size: .82rem; color: #17a67b; }\n.ds-detail { margin-top: 7px; color: #d4dcdd; font-size: .86rem; line-height: 1.45; }\n.ds-meta { margin-top: 6px; font-family: 'Chivo Mono', monospace; font-size: .68rem; color: #8fa0a6; }"
+    },
+    {
+      "name": "Service Row",
+      "kind": "custom",
+      "refersTo": "status-board",
+      "description": "Four-column machine row: port, name and role, endpoint, action.",
+      "html": "<div class=\"ds-service-row\"><span class=\"ds-port\">:3000</span><div class=\"ds-service-main\"><h3>Grafana</h3><p>Metrics and dashboards</p></div><span class=\"ds-endpoint\">server.marceaub.lat</span><a class=\"ds-row-action\" href=\"#\">Open <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10\"/><path d=\"M9 2h5v5\"/><path d=\"M14 2 7.5 8.5\"/></svg></a></div>",
+      "css": ".ds-service-row {\n  display: grid; grid-template-columns: 5rem minmax(0,1fr) minmax(10rem,16rem) auto;\n  gap: 0 16px; align-items: center; padding: 18px 10px;\n  border-bottom: 1px solid var(--rule, #c7cdc7);\n  font-family: 'Archivo', system-ui, sans-serif;\n  transition: background-color .15s ease;\n}\n.ds-service-row:hover { background: rgba(36,71,216,.045); }\n.ds-port, .ds-endpoint { font-family: 'Chivo Mono', monospace; font-size: .75rem; color: var(--steel, #5b666b); }\n.ds-service-main h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.012em; }\n.ds-service-main p { margin: 1px 0 0; color: var(--steel, #5b666b); font-size: .88rem; }"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky section anchors. 44px targets, steel at rest, ink on hover.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#status\">Status</a><a href=\"#services\">Services</a><a href=\"#projects\">Projects</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 0; border-bottom: 1px solid var(--rule, #c7cdc7); background: var(--paper, #e9ebe6); }\n.ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--steel, #5b666b); font-family: 'Archivo', system-ui, sans-serif; font-size: .82rem; font-weight: 550; text-decoration: none; }\n.ds-nav a:hover { color: var(--ink, #101619); }\n.ds-nav a:focus-visible { outline: 2px solid var(--cobalt, #2447d8); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Home Lab Field Manual",
+    "overview": "A working status board for one named machine. The page reads like a page from a home lab field manual: cool concrete ground, one ink field for live state, hairline rows for the things the machine runs. The layout is ordinary and scannable. The identity comes from the material restraint, the type pairing, and the way machine data is set apart. The system refuses the SaaS card grid, the dark neon console, and the marketing hero.",
+    "keyCharacteristics": [
+      "Concrete ground with one ink status field.",
+      "Archivo for voice, Chivo Mono only for machine data.",
+      "Service and project rows on hairlines, not cards.",
+      "Mint, signal, and alert-on-ink only encode state.",
+      "Flat surfaces. No shadows, gradients, glass, or pills."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Rule",
+        "body": "The ink status board is the only large saturated field. Do not add a second dark block. The rest of the page is concrete and hairlines.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Is Not Decoration Rule",
+        "body": "Mint, signal orange, and alert-on-ink only encode a check state. Never use them as general brand accents, link colors, or decorative marks.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Translation Rule",
+        "body": "A state color is translated for its surface. Offline on ink uses #ff7a88. A raw alert red does not meet contrast on ink and is not used there.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Only Mono Rule",
+        "body": "Chivo Mono appears only on values a machine produces or consumes: hostnames, ports, timestamps, response times, and state values. It is not a costume for headings, buttons, or general labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Ground Rule",
+        "body": "No shadows, no gradients, no glass, no blurred surfaces. A new layer is expressed with an ink or paper fill and a rule.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the ink status board as the only saturated field on the page.",
+      "Do use Chivo Mono only for machine data: ports, endpoints, timestamps, response times, and state values.",
+      "Do pair every state color with a state word and a dot.",
+      "Do keep rows on 1px rules with a 4.5% cobalt hover tint.",
+      "Do keep every action at 44px minimum height with a visible focus ring.",
+      "Do switch focus rings to concrete inside the ink status board.",
+      "Do preserve honest states: Unavailable is not Offline, and an opaque response is not Online."
+    ],
+    "donts": [
+      "Don't add cards, shadows, gradients, glass, or rounded pills.",
+      "Don't use mint, signal orange, or alert-on-ink as general accents.",
+      "Don't use signal orange as text on concrete. It fails AA contrast.",
+      "Don't add eyebrow labels, all-caps section labels, or 01/02/03 markers.",
+      "Don't add a second dark panel or a dark page theme.",
+      "Don't add stock gallery images, analytics, or third-party runtime scripts."
+    ]
+  }
+}

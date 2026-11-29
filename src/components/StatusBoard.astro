@@ -1,0 +1,414 @@
+---
+import { site } from '../data/site';
+
+const host = site.health.host;
+const grafana = site.health.grafana;
+const serviceCount = String(site.services.length).padStart(2, '0');
+const projectCount = String(site.projects.length).padStart(2, '0');
+---
+
+<section class="hero" id="status" aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__intro">
+      <h1 id="hero-title">
+        <span>server.</span>
+        <span>marceaub.lat</span>
+      </h1>
+      <p>
+        Status, services, and projects from a self-hosted home lab. Check the
+        machine, then open the service you need.
+      </p>
+      <dl class="hero__facts">
+        <div>
+          <dt>Services</dt>
+          <dd>{serviceCount}</dd>
+        </div>
+        <div>
+          <dt>Projects</dt>
+          <dd>{projectCount}</dd>
+        </div>
+        <div>
+          <dt>Domain</dt>
+          <dd>{site.domain}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <article class="status-board" id="status-board" aria-labelledby="status-title">
+      <div class="status-board__top">
+        <h2 id="status-title">Live checks</h2>
+        <time class="status-board__stamp" id="last-check" datetime={new Date().toISOString()}>
+          Not checked yet
+        </time>
+      </div>
+
+      <div class="status-grid">
+        <div class="status-cell">
+          <div class="status-cell__head">
+            <span class="status-dot" id="host-dot" data-state="checking" aria-hidden="true"></span>
+            <span class="status-cell__label">Host</span>
+            <strong class="status-cell__state" id="host-state" data-state="checking">Checking</strong>
+          </div>
+          <p class="status-cell__detail" id="host-detail">{host.url.replace('https://', '')}</p>
+          <p class="status-cell__meta" id="host-meta">Waiting for first check</p>
+          <a class="status-cell__link" href={host.link} target="_blank" rel="noopener noreferrer">
+            {host.linkLabel}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+
+        <div class="status-cell">
+          <div class="status-cell__head">
+            <span class="status-dot" id="grafana-dot" data-state="checking" aria-hidden="true"></span>
+            <span class="status-cell__label">Grafana</span>
+            <strong class="status-cell__state" id="grafana-state" data-state="checking">Checking</strong>
+          </div>
+          <p class="status-cell__detail" id="grafana-detail">
+            {grafana.url.replace('https://', '')}
+          </p>
+          <p class="status-cell__meta" id="grafana-meta">Waiting for first check</p>
+          <a class="status-cell__link" href={grafana.link} target="_blank" rel="noopener noreferrer">
+            {grafana.linkLabel}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="status-board__foot">
+        <p class="status-board__summary" id="status-summary" role="status" aria-live="polite" aria-atomic="true">
+          Checking host and Grafana.
+        </p>
+        <button class="button" id="refresh-check" type="button">Refresh check</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { site } from '../data/site';
+
+  type CheckState = 'checking' | 'online' | 'degraded' | 'offline' | 'unavailable';
+
+  type CheckResult = {
+    state: CheckState;
+    detail: string;
+    meta: string;
+  };
+
+  const stateLabels: Record<CheckState, string> = {
+    checking: 'Checking',
+    online: 'Online',
+    degraded: 'Degraded',
+    offline: 'Offline',
+    unavailable: 'Unavailable',
+  };
+
+  const summary = document.getElementById('status-summary');
+  const lastCheck = document.getElementById('last-check');
+  const refreshButton = document.getElementById('refresh-check') as HTMLButtonElement | null;
+
+  let timer: number | undefined;
+  let refreshing = false;
+  let lastSummary = summary?.textContent?.trim() ?? '';
+
+  function setText(element: HTMLElement | null, text: string) {
+    if (element) {
+      element.textContent = text;
+    }
+  }
+
+  function setSummary(text: string) {
+    if (!summary) {
+      return;
+    }
+
+    const next = text.trim();
+
+    if (next === lastSummary) {
+      return;
+    }
+
+    summary.textContent = next;
+    lastSummary = next;
+  }
+
+  function setState(prefix: 'host' | 'grafana', result: CheckResult) {
+    const state = document.getElementById(`${prefix}-state`);
+    const dot = document.getElementById(`${prefix}-dot`);
+    const detail = document.getElementById(`${prefix}-detail`);
+    const meta = document.getElementById(`${prefix}-meta`);
+
+    if (state) {
+      state.textContent = stateLabels[result.state];
+      state.dataset.state = result.state;
+    }
+
+    if (dot) {
+      dot.dataset.state = result.state;
+    }
+
+    setText(detail, result.detail);
+    setText(meta, result.meta);
+  }
+
+  async function fetchWithTimeout(
+    url: string,
+    timeoutMs: number,
+    init: RequestInit,
+  ): Promise<Response> {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+      return await fetch(url, {
+        ...init,
+        signal: controller.signal,
+        cache: 'no-store',
+        credentials: 'omit',
+      });
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function errorState(error: unknown, target: 'host' | 'grafana'): CheckResult {
+    const timedOut = error instanceof DOMException && error.name === 'AbortError';
+
+    if (timedOut) {
+      return {
+        state: target === 'host' ? 'unavailable' : 'offline',
+        detail: `${target === 'host' ? 'Host' : 'Grafana'} check timed out.`,
+        meta: 'Timed out',
+      };
+    }
+
+    if (target === 'host') {
+      return {
+        state: 'unavailable',
+        detail:
+          'No readable response. The host may be down or the endpoint may block browser requests.',
+        meta: 'No duration',
+      };
+    }
+
+    return {
+      state: 'offline',
+      detail: 'Grafana did not answer. It may be down.',
+      meta: 'No response',
+    };
+  }
+
+  async function checkHost(): Promise<CheckResult> {
+    const target = site.health.host;
+
+    if (!navigator.onLine) {
+      return {
+        state: 'offline',
+        detail: 'This browser is offline.',
+        meta: 'No network connection',
+      };
+    }
+
+    const start = performance.now();
+
+    try {
+      const response = await fetchWithTimeout(target.url, target.timeoutMs, {
+        mode: 'cors',
+        headers: { Accept: 'text/plain' },
+      });
+      const elapsed = Math.round(performance.now() - start);
+
+      if (!response.ok) {
+        return {
+          state: 'offline',
+          detail: `Host answered HTTP ${response.status}.`,
+          meta: `${elapsed} ms`,
+        };
+      }
+
+      const body = (await response.text()).trim();
+
+      if (!body) {
+        return {
+          state: 'degraded',
+          detail: 'Host answered with an empty body.',
+          meta: `${elapsed} ms`,
+        };
+      }
+
+      return {
+        state: 'online',
+        detail: body,
+        meta: `${elapsed} ms`,
+      };
+    } catch (error) {
+      return errorState(error, 'host');
+    }
+  }
+
+  async function checkGrafana(): Promise<CheckResult> {
+    const target = site.health.grafana;
+
+    if (!navigator.onLine) {
+      return {
+        state: 'offline',
+        detail: 'This browser is offline.',
+        meta: 'No network connection',
+      };
+    }
+
+    const start = performance.now();
+
+    try {
+      const response = await fetchWithTimeout(target.url, target.timeoutMs, {
+        mode: 'cors',
+        headers: { Accept: 'application/json' },
+      });
+      const elapsed = Math.round(performance.now() - start);
+
+      if (!response.ok) {
+        return {
+          state: 'offline',
+          detail: `Grafana answered HTTP ${response.status}.`,
+          meta: `${elapsed} ms`,
+        };
+      }
+
+      const data: { database?: unknown; version?: unknown } = await response.json();
+      const database = typeof data.database === 'string' ? data.database : 'unknown';
+      const version = typeof data.version === 'string' ? `v${data.version}` : 'version unknown';
+
+      if (database === 'ok') {
+        return {
+          state: 'online',
+          detail: `Database ok, ${version}.`,
+          meta: `${elapsed} ms`,
+        };
+      }
+
+      return {
+        state: 'degraded',
+        detail: `Database ${database}, ${version}.`,
+        meta: `${elapsed} ms`,
+      };
+    } catch (error) {
+      return errorState(error, 'grafana');
+    }
+  }
+
+  function summarize(host: CheckResult, grafana: CheckResult): string {
+    if (host.state === 'online' && grafana.state === 'online') {
+      return 'Host and Grafana answered.';
+    }
+
+    if (grafana.state === 'online' && host.state === 'unavailable') {
+      return 'Grafana answered. The host endpoint is not readable from this browser.';
+    }
+
+    if (host.state === 'online' && grafana.state !== 'online') {
+      return 'Host answered. Grafana is not healthy.';
+    }
+
+    if (host.state === 'offline' || grafana.state === 'offline') {
+      return 'At least one check failed. See the state above.';
+    }
+
+    if (host.state === 'degraded' || grafana.state === 'degraded') {
+      return 'At least one check returned a degraded state.';
+    }
+
+    return 'Status could not be verified from this browser.';
+  }
+
+  function setBusy(busy: boolean) {
+    if (!refreshButton) {
+      return;
+    }
+
+    refreshButton.disabled = busy;
+    refreshButton.textContent = busy ? 'Checking...' : 'Refresh check';
+    refreshButton.setAttribute('aria-busy', String(busy));
+  }
+
+  function updateStamp(date: Date) {
+    const time = date.toLocaleTimeString('en-GB', {
+      timeZone: 'UTC',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+
+    setText(lastCheck, `${time} UTC`);
+    lastCheck?.setAttribute('datetime', date.toISOString());
+  }
+
+  function schedule() {
+    if (document.hidden) {
+      return;
+    }
+
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+    }
+
+    timer = window.setTimeout(() => {
+      void refresh();
+    }, site.refreshMs);
+  }
+
+  async function refresh() {
+    if (refreshing) {
+      return;
+    }
+
+    refreshing = true;
+
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      timer = undefined;
+    }
+
+    setBusy(true);
+    setState('host', {
+      state: 'checking',
+      detail: 'Reading server.marceaub.lat/status.',
+      meta: 'Waiting for response',
+    });
+    setState('grafana', {
+      state: 'checking',
+      detail: 'Reading grafana.marceaub.lat/api/health.',
+      meta: 'Waiting for response',
+    });
+
+    try {
+      const [host, grafana] = await Promise.all([checkHost(), checkGrafana()]);
+      setState('host', host);
+      setState('grafana', grafana);
+      setSummary(summarize(host, grafana));
+      updateStamp(new Date());
+    } catch {
+      setSummary('Status check failed. Try again.');
+    } finally {
+      setBusy(false);
+      refreshing = false;
+      schedule();
+    }
+  }
+
+  refreshButton?.addEventListener('click', () => {
+    void refresh();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+        timer = undefined;
+      }
+    } else {
+      void refresh();
+    }
+  });
+
+  void refresh();
+</script>

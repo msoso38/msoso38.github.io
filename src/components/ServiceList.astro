@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import ExternalIcon from './ExternalIcon.astro';
+---
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="shell">
+    <div class="section__head">
+      <h2 id="services-title">Services</h2>
+      <p>Self-hosted tools, each on its own subdomain over HTTPS. Every row opens the real endpoint.</p>
+    </div>
+
+    <ul class="service-list">
+      {
+        site.services.map((service) => (
+          <li class="service-row">
+            <div class="service-main">
+              <h3>{service.name}</h3>
+              <p>{service.role}</p>
+            </div>
+            <span class="service-endpoint">{service.host}</span>
+            <a
+              class="row-action"
+              href={service.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open
+              <ExternalIcon />
+              <span class="sr-only"> {service.name} in a new tab</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

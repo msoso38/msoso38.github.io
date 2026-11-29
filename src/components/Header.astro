@@ -1,0 +1,45 @@
+---
+import { site } from '../data/site';
+
+const now = new Date();
+---
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <img src="/images/logo.svg" alt="" width="28" height="28" />
+      <span class="brand__name">{site.name}</span>
+      <span class="brand__host">{site.host}</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#status">Status</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+    </nav>
+
+    <time class="clock" id="utc-clock" datetime={now.toISOString()}>--:--:-- UTC</time>
+  </div>
+</header>
+
+<script>
+  const clock = document.getElementById('utc-clock');
+
+  if (clock) {
+    const format = () => {
+      const now = new Date();
+      const time = now.toLocaleTimeString('en-GB', {
+        timeZone: 'UTC',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+
+      clock.textContent = `${time} UTC`;
+      clock.setAttribute('datetime', now.toISOString());
+    };
+
+    format();
+    window.setInterval(format, 1000);
+  }
+</script>

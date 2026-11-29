@@ -1,0 +1,22 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <p class="footer-brand">
+        <img src="/images/logo.svg" alt="" width="20" height="20" />
+        <span>{site.name}</span>
+      </p>
+      <p class="footer-meta">{site.domain} / {site.host}</p>
+      <p class="footer-meta">
+        MIT 2022-{year} /
+        <a href="https://github.com/msoso38/msoso38.github.io">Source</a>
+      </p>
+    </div>
+    <p class="footer-note">No analytics. No third-party scripts.</p>
+  </div>
+</footer>
