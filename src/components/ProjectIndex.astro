@@ -21,7 +21,12 @@ import ExternalIcon from './ExternalIcon.astro';
               rel="noopener noreferrer"
             >
               <span class="project-name">{project.name}</span>
-              <span class="project-kind">{project.kind}</span>
+              <span class="project-kind">
+                {project.kind}
+                {project.year && <span aria-hidden="true"> · </span>}
+                {project.year}
+              </span>
+              <span class="project-description">{project.description}</span>
               <span class="project-action">
                 GitHub
                 <ExternalIcon />

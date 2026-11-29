@@ -1,3 +1,5 @@
+import generatedProjects from './projects.generated.json';
+
 export type HealthTarget = {
   label: string;
   url: string;
@@ -15,7 +17,9 @@ export type Service = {
 
 export type Project = {
   name: string;
+  description: string;
   kind: string;
+  year: string;
   url: string;
 };
 
@@ -88,23 +92,7 @@ export const site = {
       url: 'https://ntfy.marceaub.lat',
     },
   ] satisfies Service[],
-  projects: [
-    {
-      name: 'Vitrax Project',
-      kind: 'Project',
-      url: 'https://github.com/msoso38/vitrax.project',
-    },
-    {
-      name: 'Arexio Launcher',
-      kind: 'Launcher',
-      url: 'https://github.com/msoso38/arexio',
-    },
-    {
-      name: 'Arexio Texture Pack',
-      kind: 'Minecraft resource pack',
-      url: 'https://github.com/msoso38/Texture_Pack',
-    },
-  ] satisfies Project[],
+  projects: generatedProjects satisfies Project[],
   // Add real server photos here when they exist. Keep the section hidden until then.
   gallery: [] as { title: string; description: string; src: string; alt: string }[],
 };

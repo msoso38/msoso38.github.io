@@ -585,7 +585,8 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     'name action'
-    'kind action';
+    'kind action'
+    'desc desc';
   gap: 2px 16px;
   align-items: center;
   margin-inline: -8px;
@@ -617,6 +618,15 @@
   line-height: 1.4;
 }
 
+.project-description {
+  grid-area: desc;
+  max-width: 68ch;
+  margin-top: 6px;
+  color: var(--steel);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
 .project-action {
   grid-area: action;
   grid-row: 1 / span 2;
@@ -642,8 +652,14 @@
 @media (min-width: 760px) {
   .project-link {
     grid-template-columns: minmax(0, 1fr) minmax(12rem, 20rem) auto;
-    grid-template-areas: 'name kind action';
+    grid-template-areas:
+      'name kind action'
+      'desc desc desc';
     padding: 18px 10px;
+  }
+
+  .project-description {
+    margin-top: 4px;
   }
 
   .project-action {

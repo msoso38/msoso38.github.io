@@ -1,0 +1,44 @@
+[
+  {
+    "name": "claude_server",
+    "description": "My personal config & files created by claude code for my personal server",
+    "kind": "Python",
+    "year": "2026",
+    "url": "https://github.com/msoso38/claude_server"
+  },
+  {
+    "name": "Noop-ios16",
+    "description": "Your strap. Your data. Your machine. Offline, on-device, no cloud.",
+    "kind": "Swift",
+    "year": "2026",
+    "url": "https://github.com/msoso38/Noop-ios16"
+  },
+  {
+    "name": "Test-Mini-Game",
+    "description": "No description yet.",
+    "kind": "C++",
+    "year": "2026",
+    "url": "https://github.com/msoso38/Test-Mini-Game"
+  },
+  {
+    "name": "Electrolyseur-H2B",
+    "description": "L'electrolyseur sur MatLab de notre projet H2B",
+    "kind": "MATLAB",
+    "year": "2026",
+    "url": "https://github.com/msoso38/Electrolyseur-H2B"
+  },
+  {
+    "name": "Projet-SI-H2B",
+    "description": "No description yet.",
+    "kind": "C++",
+    "year": "2026",
+    "url": "https://github.com/msoso38/Projet-SI-H2B"
+  },
+  {
+    "name": "esp_32-snowycity",
+    "description": "For an ESP32 CYD",
+    "kind": "Python",
+    "year": "2026",
+    "url": "https://github.com/msoso38/esp_32-snowycity"
+  }
+]
