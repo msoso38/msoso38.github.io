@@ -20,7 +20,7 @@ A single public page for a personal home server and the projects around it. It r
 
 ## Positioning
 
-This is not a product landing page or a generic link-in-bio. It is a working status board for one named machine, `server.marceaub.lat`, with real ports, real service names, and honest health states. It stays small, fast, and dependency-light.
+This is not a product landing page or a generic link-in-bio. It is a working status board for one named machine, `server.marceaub.lat`, with real subdomains, real service names, and honest health states. It stays small, fast, and dependency-light.
 
 ## Operating Context
 

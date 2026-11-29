@@ -1,4 +1,4 @@
 {
   "origin": "Authored HTML social card, rendered with Chromium from /tmp/msoso-og.html using the self-hosted Archivo and Chivo Mono variable fonts. Counts and hostnames reflect src/data/site.ts on 2026-11-29.",
-  "prompt": "1200x630 Open Graph card for Marceau B home server page: concrete #E9EBE6 ground, ink #101619 status panel, large Archivo hostname server.marceaub.lat, Chivo Mono data labels, live check rows, 07 services, 03 projects, 07 hosts, no gradients or stock imagery."
+  "prompt": "1200x630 Open Graph card for Marceau B home server page: concrete #E9EBE6 ground, ink #101619 status panel, large Archivo hostname server.marceaub.lat, Chivo Mono data labels, live check rows, 07 services, 03 projects, https only, no gradients or stock imagery."
 }

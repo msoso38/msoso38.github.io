@@ -13,15 +13,15 @@ Single page: `/`. Public home server hub for Marceau B. Mode: Operate.
 
 ## Audience and job
 
-Owner and people he shares links with. They arrive to answer: is `server.marceaub.lat` up, and where do I open Grafana, PufferPanel, Plex, Minecraft, or a project? Success: host state read and target service reached in under ten seconds.
+Owner and people he shares links with. They arrive to answer: is `server.marceaub.lat` up, and where do I open Grafana, Jellyfin, Dispatcharr, AIOStreams, PufferPanel, Dockge, ntfy, or a project? Success: host state read and target service reached in under ten seconds.
 
 ## Action and content
 
-Primary action: refresh the live health check. Secondary: open a service. Content: host status, Grafana health, five service rows with real ports, three project rows, MIT footer. No gallery until real photos exist. No analytics.
+Primary action: refresh the live health check. Secondary: open a service. Content: host status, Grafana health, seven service rows with their HTTPS subdomains, three project rows, MIT footer. No gallery until real photos exist. No analytics.
 
 ## Constraints
 
-Static Astro output. Strict browser health checks with `AbortController`. No fake online state. Host status endpoint lacks CORS, so show `Status unavailable` with a link when unreadable. Grafana endpoint allows the canonical origin. Keyboard, AA contrast, reduced motion, 320px minimum. Canonical `https://www.marceaub.lat`.
+Static Astro output. Strict browser health checks with `AbortController`. No fake online state. Host status endpoint returns 200 with an ACAO header for the canonical origin, so it reports Online; show `Unavailable` with a link only when unreadable. Grafana endpoint allows the canonical origin. Keyboard, AA contrast, reduced motion, 320px minimum. Canonical `https://www.marceaub.lat`.
 
 ## Direction contract
 
